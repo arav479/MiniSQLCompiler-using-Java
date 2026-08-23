@@ -1,18 +1,18 @@
 package lexer;
 
 public class Token {
-    TokenType type;
-    String value;
+    public TokenType type;
+    public String value;
 
     public Token(TokenType type,String value){
         this.type =type;
         this.value =value;
     }
 
-    TokenType getType(){
+    public TokenType getType(){
         return type;
     }
-    String getValue(){
+    public String getValue(){
         return value;
     }
 }

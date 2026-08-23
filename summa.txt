@@ -1,0 +1,33 @@
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+public class Parse {
+
+    int countTableColumns(String query) {
+        // Regex to find everything inside parentheses ( )
+        Pattern pattern = Pattern.compile("\\((.*?)\\)");
+        Matcher matcher = pattern.matcher(query);
+
+        if (matcher.find()) {
+            String contentInsideParentheses = matcher.group(1).trim();
+            
+            // If empty inside parentheses, 0 columns
+            if (contentInsideParentheses.isEmpty()) {
+                return 0;
+            }
+
+            // Count commas inside the content
+            int commaCount = 0;
+            for (char c : contentInsideParentheses.toCharArray()) {
+                if (c == ',') {
+                    commaCount++;
+                }
+            }
+
+            // Column count is always number of commas + 1
+            return commaCount + 1;
+        }
+
+        return 0; // Return 0 if no parentheses found
+    }
+}

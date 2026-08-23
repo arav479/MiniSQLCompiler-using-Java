@@ -3,20 +3,30 @@ import java.util.regex.*;
 public class lexer {
 
     private String query;
-    private String[] queryArray;
-    lexer(String query) {
-        this.query = query;
-        this.queryArray = query.split("\\s+");
+    public Token[] tokenizedArray;
+    public lexer(String query) {
+         this.query=query;
     }
     public void tokenize() {
+        Pattern pattern = Pattern.compile(
+        "'[^']*'" +                         // strings: 'hello world'
+        "|>=|<=|!=" +                       // two-character operators first
+        "|[(),;=<>]" +                      // symbols/operators
+        "|\\d+" +                           // numbers
+        "|[a-zA-Z_][a-zA-Z0-9_]*"           // words / identifiers
+    );
 
-        for (int i = 0; i < queryArray.length; i++) {
+    Matcher matcher = pattern.matcher(query);
 
-            String word = queryArray[i];
-            TokenType type = identifyToken(word);
-            Token token = new Token(type, word);
-            System.out.println(token);
-        }
+    while (matcher.find()) {
+        String word = matcher.group();
+        TokenType type = identifyToken(word);
+        Token token = new Token(type, word);
+        System.out.println(type);
+        //tokenizedArray.add(token);
+
+    }
+
     }
     private TokenType identifyToken(String word) {
         switch (word.toUpperCase()) {
@@ -105,4 +115,3 @@ public class lexer {
     );
 }
     }
-}

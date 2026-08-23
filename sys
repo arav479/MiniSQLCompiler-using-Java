@@ -1,0 +1,49 @@
+
+
+```
+MiniSQL/
+│
+├── src/
+│   │
+│   ├── Main.java
+│   │
+│   ├── lexer/
+│   │   ├── Lexer.java
+│   │   ├── Token.java
+│   │   └── TokenType.java
+│   │
+│   ├── parser/
+│   │   ├── Parser.java
+│   │   ├── Statement.java
+│   │   ├── CreateTableStatement.java
+│   │   ├── InsertStatement.java
+│   │   ├── SelectStatement.java
+│   │   ├── UpdateStatement.java
+│   │   └── DeleteStatement.java
+│   │
+│   ├── database/
+│   │   ├── Database.java
+│   │   ├── Table.java
+│   │   ├── Column.java
+│   │   ├── Row.java
+│   │   └── DataType.java
+│   │
+│   ├── execution/
+│   │   ├── QueryExecutor.java
+│   │   ├── CreateTableExecutor.java
+│   │   ├── InsertExecutor.java
+│   │   ├── SelectExecutor.java
+│   │   ├── UpdateExecutor.java
+│   │   └── DeleteExecutor.java
+│   │
+│   └── storage/
+│       ├── StorageEngine.java
+│       └── FileStorageEngine.java
+│
+└── data/
+    ├── catalog.db
+    └── tables/
+
+
+give the input and output needed in each file 
+```
