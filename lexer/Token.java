@@ -15,4 +15,8 @@ public class Token {
     public String getValue(){
         return value;
     }
+
+    public void display() {
+        System.out.println("Token: " + type + " -> " + value);
+    }
 }

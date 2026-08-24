@@ -1,13 +1,15 @@
 package lexer;
 import java.util.regex.*;
+import java.util.ArrayList;
+import java.util.List;
 public class lexer {
 
     private String query;
-    public Token[] tokenizedArray;
+    public List<Token> tokenizedArray = new ArrayList<>();
     public lexer(String query) {
          this.query=query;
     }
-    public void tokenize() {
+    public List<Token> tokenize() {
         Pattern pattern = Pattern.compile(
         "'[^']*'" +                         // strings: 'hello world'
         "|>=|<=|!=" +                       // two-character operators first
@@ -23,9 +25,9 @@ public class lexer {
         TokenType type = identifyToken(word);
         Token token = new Token(type, word);
         System.out.println(type);
-        //tokenizedArray.add(token);
-
+        tokenizedArray.add(token);
     }
+    return tokenizedArray;
 
     }
     private TokenType identifyToken(String word) {
@@ -63,6 +65,9 @@ public class lexer {
             return TokenType.DELETE;
         case "INT":
             return TokenType.INT;
+
+        case "NUMBER":
+            return TokenType.NUMBER;
 
         case "VARCHAR":
             return TokenType.VARCHAR;
@@ -105,7 +110,7 @@ public class lexer {
             return TokenType.SEMICOLON;
     }
     if (word.matches("\\d+")) {
-        return TokenType.NUMBER;
+        return TokenType.NUMBER_LITERAL;
     }
     if (word.matches("[a-zA-Z_][a-zA-Z0-9_]*")) {
         return TokenType.IDENTIFIER;

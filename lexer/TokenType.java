@@ -17,13 +17,14 @@ public enum TokenType {
 
     // Data types
     INT,
+    NUMBER,
     VARCHAR,
     DOUBLE,
     BOOLEAN,
 
     // Literals
     IDENTIFIER,
-    NUMBER,
+    NUMBER_LITERAL,
     STRING,
 
     // Operators
