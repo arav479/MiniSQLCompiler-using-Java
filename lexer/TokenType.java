@@ -21,6 +21,7 @@ public enum TokenType {
     VARCHAR,
     DOUBLE,
     BOOLEAN,
+    DATE,
 
     // Literals
     IDENTIFIER,

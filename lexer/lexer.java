@@ -77,6 +77,8 @@ public class lexer {
 
         case "BOOLEAN":
             return TokenType.BOOLEAN;
+        case "DATE":
+            return TokenType.DATE;
     }
     switch (word) {
 
